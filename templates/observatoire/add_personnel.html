@@ -1,0 +1,40 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="container h-100">
+
+	<div class="col-md-12">
+		<div class="card card-body">
+			<h2 class="text text-center text-primary">Ajout d'une Personne</h2>
+		</div>
+	</div>
+
+	<div class="col-md-12">
+		<div class="card card-body">
+			<form method='POST' action="">
+				{% csrf_token %}
+				{{form.as_p}}
+				<input class="btn btn-success"  type="submit" name="envoyer" value="Valider"/>
+			</form>
+		</div>
+	</div>
+
+</div>
+
+{% endblock %}
+
+
+{% comment %}
+{% extends "main.html" %}
+{% block title  %} Ajouter un employé {% endblock %}
+{% block bodyId %}addUserPage{% endblock %}
+
+{% block content %}
+<h1>Ajout d'un employé</h1>
+  <form action="add_personnel" method="get">
+    {{form.as_p}}
+    <p><a href="{% url 'add_personnel' %}" class="buttonLink">Ajouter</a></p>
+  </form>
+{% endblock %}
+
+{% endcomment %}

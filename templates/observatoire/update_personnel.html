@@ -1,0 +1,47 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container">
+    <div class="row">
+        <div class="box">
+            <h4 class="text text-center">Gestion des Ressources Humaines</h4>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="box">
+            <h4 class="text text-center">Mise à jour des informations de ce personnel</h4>
+        </div>
+    </div>
+</div>
+<div class="container">
+	<div class="col-md-12">
+		<div class="card card-body">
+			<form method='POST' action="">
+				{% csrf_token %}
+				{{form.as_p}}
+				<input class="btn btn-success"  type="submit" name="envoyer" value="Valider"/>
+			</form>
+		</div>
+	</div>
+
+</div>
+{% endblock %}
+
+
+
+{% comment %}
+{% extends "main.html" %}
+{% block title  %} Modification les informations d'un employé {% endblock %}
+{% block bodyId %}modifyProfilePage{% endblock %}
+{% block content %}
+<h1>Modification de profil</h1>
+<form action="update_personnel" method="get">
+  {{form.as_p}}
+  <p>
+    <input type="submit" value="Modifier"/>
+  </p>
+</form>
+{% endblock %}
+{% endcomment %}

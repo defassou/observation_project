@@ -1,0 +1,25 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container h-100">
+    <div class="col-md-12">
+        <div class="card card-body"><h2 class="text text-center ">Voulez-vous supprimer ce travailleur ?</h2></div>
+        <form action="{%url 'delete_personnel' person.id %}" method="POST">
+            {%csrf_token%}
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card card-body">
+                        <a class="btn btn-success" href="{% url 'list_personnel'%}"> Annuler </a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-body">
+                        <input type="submit" name="envoyer" value="Supprimer" class="btn btn-danger"/>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

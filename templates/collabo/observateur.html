@@ -1,0 +1,87 @@
+{% extends 'main.html' %}
+{% block content %}
+{% load static %}
+<div class="container">
+    <div class="row">
+        <div class="box">
+            <h4 class="text text-center">Gestion des Ressources Humaines - CNT</h4>
+        </div>
+    </div>
+</div>
+<div class="container h-120">
+    <div class="row">
+        <div class="col col-sm-6">
+		    <div class="box">
+			    <div class="card card-body">
+				    <h4 class="text text-center text-success">Personnel</h4>
+				    <hr>
+				    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'list_personnel' %}">Effectif:{{ total_person }}</a>
+                    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'list_homme' %}">Homme: {{ total_homme }}</a>
+                    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'list_femme' %}">Femme: {{ total_femme }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="col col-sm-6">
+		    <div class="box">
+			    <div class="card card-body">
+				    <h4 class="text text-center text-success">Administration</h4>
+				    <hr>
+				    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'list_direction' %}">Direction: {{ total_direction }}</a>
+                    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'division_list' %}">Division: {{ total_division }}</a>
+                    <a class="btn btn-success btn-outline-success btn-block" href="{% url 'section_list' %}">Section: {{ total_section }}</a>
+                </div>
+            </div>
+        </div>
+	</div>
+</div>
+<div class="container h-120">
+    <div class="row">
+        <div class="col col-md-4">
+            <div class="table-responsive">
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-warning">
+                        <tr bgcolor="green">
+                            <th scope="col" class="sort text-white" data-sort="matricule">Nom de la Direction</th>
+                            <th scope="col" class="sort text-white" data-sort="detail">Détail</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        {% for direction in directions %}
+                        <tr>
+                            <td>{{ direction.nom }}</td>
+                            <th><a class="btn btn-sm btn-primary" href="{% url 'detail_direction' direction.id %}">Détail</a></th>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div><br>
+        <div class="col col-md-8">
+            <div class="table-responsive">
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-warning">
+                        <tr bgcolor="green">
+                            <th scope="col" class="sort text-white" data-sort="matricule">Matricule</th>
+                            <th scope="col" class="sort text-white" data-sort="prenom">Prénom</th>
+                            <th scope="col" class="sort text-white" data-sort="nom">NOM</th>
+                            <th scope="col" class="sort text-white" data-sort="modif">Modifier</th>
+                            <th scope="col" class="sort text-white" data-sort="suppr">Supprimer</th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        {% for person in persons %}
+                        <tr>
+                            <td>{{ person.matricule }}</td>
+                            <td>{{ person.prenoms }}</td>
+                            <td>{{ person.nom }}</td>
+                            <th><a class="btn btn-sm btn-success" href="{% url 'update_personnel' person.id %}">Modifier</a></th>
+                            <th><a class="btn btn-sm btn-danger" href="{% url 'delete_personnel' person.id %}">Supprimer</a></th>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
